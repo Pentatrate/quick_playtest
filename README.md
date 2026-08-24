@@ -5,7 +5,7 @@ EA Mod for the game Beatblock
 by Pentatrate and Kakadu
 
 ![GitHub Downloads](https://img.shields.io/github/downloads/Pentatrate/quick-playtest/total)
-![Commit Activity](https://img.shields.io/github/commit-activity/w/Pentatrate/quick-playtest)
+![Commit Activity](https://img.shields.io/github/commit-activity/m/Pentatrate/quick-playtest)
 ![Commits Since Release](https://img.shields.io/github/commits-since/Pentatrate/quick-playtest/latest)
 
 ## Info
