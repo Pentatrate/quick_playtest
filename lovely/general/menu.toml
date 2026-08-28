@@ -12,7 +12,7 @@ payload = '''
 if mods["quick-playtest"].config.editorMenu then
 	helpers.SetNextWindowPos(750, 420, window_flag)
 	helpers.SetNextWindowSize(200, 300, window_flag)
-	mods["quick-playtest"].config.editorMenu = imgui.Begin("Quick Playtest", mods["quick-playtest"].config.editorMenu or nil, (inputFlag or 0) + (mods.beattools.config.stopImGuiMove and imgui.ImGuiWindowFlags_NoMove or 0) + (mods.beattools.config.stopImGuiResize and imgui.ImGuiWindowFlags_NoResize or 0))
+	mods["quick-playtest"].config.editorMenu = imgui.Begin("Quick Playtest", mods["quick-playtest"].config.editorMenu or nil, (inputFlag or 0) + (mods.beattools and mods.beattools.enabled and mods.beattools.config.stopImGuiMove and imgui.ImGuiWindowFlags_NoMove or 0) + (mods.beattools and mods.beattools.enabled and mods.beattools.config.stopImGuiResize and imgui.ImGuiWindowFlags_NoResize or 0))
 
 	if utilitools.files["quick-playtest"].config then utilitools.files["quick-playtest"].config() end
 
