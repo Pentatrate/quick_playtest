@@ -9,15 +9,15 @@ version = "1.0.0"
 match_indent = true
 pattern = '''if self.goToBeatDialogue then'''
 payload = '''
-if mods["quick-playtest"].config.editorMenu and utilitools then
+if mods.quick_playtest.config.editorMenu and utilitools then
 	helpers.SetNextWindowPos(750, 420, window_flag)
 	helpers.SetNextWindowSize(200, 300, window_flag)
-	mods["quick-playtest"].config.editorMenu = imgui.Begin("Quick Playtest", mods["quick-playtest"].config.editorMenu or nil, (inputFlag or 0) + (mods.beattools and mods.beattools.enabled and mods.beattools.config.stopImGuiMove and imgui.ImGuiWindowFlags_NoMove or 0) + (mods.beattools and mods.beattools.enabled and mods.beattools.config.stopImGuiResize and imgui.ImGuiWindowFlags_NoResize or 0))
+	mods.quick_playtest.config.editorMenu = imgui.Begin("Quick Playtest", mods.quick_playtest.config.editorMenu or nil, (inputFlag or 0) + (mods.beattools and mods.beattools.enabled and mods.beattools.config.stopImGuiMove and imgui.ImGuiWindowFlags_NoMove or 0) + (mods.beattools and mods.beattools.enabled and mods.beattools.config.stopImGuiResize and imgui.ImGuiWindowFlags_NoResize or 0))
 
-	if utilitools.files["quick-playtest"].config then utilitools.files["quick-playtest"].config() end
+	if utilitools.files.quick_playtest.config then utilitools.files.quick_playtest.config() end
 
 	local configHelpers = utilitools.configHelpers
-	if not configHelpers.setMod(mods["quick-playtest"]) then
+	if not configHelpers.setMod(mods.quick_playtest) then
 		configHelpers.treeNode("Clear Caches", function()
 			imgui.Text("Manually clear data cache")
 			imgui.SameLine()

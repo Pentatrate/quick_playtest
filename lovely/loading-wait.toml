@@ -54,7 +54,7 @@ end
 if math.floor(cs.vfx.holdSegmentLimit) >= 1 then
 	segments = math.min(math.floor(cs.vfx.holdSegmentLimit),segments)
 end
-modwarn(mods["quick-playtest"], "points", points, "segments", segments, "drawAngle", self.drawAngle, "angle", self.angle, type(self.angle), (self.hb - cs.cBeat) > 0, "progress", self.progress)
+modwarn(mods.quick_playtest, "points", points, "segments", segments, "drawAngle", self.drawAngle, "angle", self.angle, type(self.angle), (self.hb - cs.cBeat) > 0, "progress", self.progress)
 '''
 position = "at"
 target = "obj/notes/Hold.lua"
@@ -65,9 +65,9 @@ times = 1
 # match_indent = true
 # pattern = '''self:updateAngle()'''
 # payload = '''
-# modlog(mods["quick-playtest"], "anglebefore", self.angle)
+# modlog(mods.quick_playtest, "anglebefore", self.angle)
 # self:updateAngle()
-# modlog(mods["quick-playtest"], "angleafter", self.angle)
+# modlog(mods.quick_playtest, "angleafter", self.angle)
 # '''
 # position = "at"
 # target = "obj/notes/MineHold.lua"
