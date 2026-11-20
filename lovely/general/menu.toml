@@ -46,9 +46,6 @@ if mods.quick_playtest.config.editorMenu and utilitools then
 			if imgui.Button("Clear sound cache") then
 				quickPlaytest.clearCache("sound")
 			end
-			if imgui.Button("Clear midi cache") then
-				quickPlaytest.clearCache("midi")
-			end
 			if imgui.Button("Clear face sprites cache") then
 				quickPlaytest.clearCache("facesprite")
 			end

@@ -1,9 +1,9 @@
 _G.quickPlaytest = quickPlaytest or {}
 
-quickPlaytest.types = quickPlaytest.types or { deco = {}, decoSheet = {}, decoJson = {}, tag = {}, texture3d = {}, deco3d = {}, shader = {}, font = {}, sound = {}, midi = {}, facesprite = {} }
+quickPlaytest.types = quickPlaytest.types or { deco = {}, decoSheet = {}, decoJson = {}, tag = {}, texture3d = {}, deco3d = {}, shader = {}, font = {}, sound = {}, facesprite = {} }
 quickPlaytest.modtimes = quickPlaytest.modtimes or {}
 quickPlaytest.loadedFiles = quickPlaytest.loadedFiles or {}
-quickPlaytest.cache = quickPlaytest.cache or { sprites = {}, animated = {}, tags = {}, textures = {}, models = {}, shaders = {}, fonts = {}, sounds = {}, midi = {}, facesprites = {} }
+quickPlaytest.cache = quickPlaytest.cache or { sprites = {}, animated = {}, tags = {}, textures = {}, models = {}, shaders = {}, fonts = {}, sounds = {}, facesprites = {} }
 
 function quickPlaytest.getModtime(type, filePath)
 	if not quickPlaytest.types[type] then modwarn(mod, "INVALID TYPE", type, filePath) return end
@@ -36,7 +36,7 @@ end
 
 function quickPlaytest.clearCache(cache)
 	if not cache then
-		quickPlaytest.types = { deco = {}, decoSheet = {}, decoJson = {}, tag = {}, texture3d = {}, deco3d = {}, shader = {}, font = {}, sound = {}, midi = {}, facesprite = {} }
+		quickPlaytest.types = { deco = {}, decoSheet = {}, decoJson = {}, tag = {}, texture3d = {}, deco3d = {}, shader = {}, font = {}, sound = {}, facesprite = {} }
 		quickPlaytest.modtimes = {}
 		quickPlaytest.loadedFiles = {}
 		return
@@ -57,12 +57,12 @@ end
 function quickPlaytest.loadCache()
 	if quickPlaytest.lastLevel == nil or quickPlaytest.lastLevel ~= cLevel then -- different level
 		-- makes the state specific vars global so Editor and Game can access them both
-		quickPlaytest.cache.sprites, quickPlaytest.cache.animated, quickPlaytest.cache.tags, quickPlaytest.cache.textures, quickPlaytest.cache.models, quickPlaytest.cache.shaders, quickPlaytest.cache.fonts, quickPlaytest.cache.sounds, quickPlaytest.cache.midi, quickPlaytest.cache.facesprites = {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
+		quickPlaytest.cache.sprites, quickPlaytest.cache.animated, quickPlaytest.cache.tags, quickPlaytest.cache.textures, quickPlaytest.cache.models, quickPlaytest.cache.shaders, quickPlaytest.cache.fonts, quickPlaytest.cache.sounds, quickPlaytest.cache.facesprites = {}, {}, {}, {}, {}, {}, {}, {}, {}
 
 		quickPlaytest.lastLevel = cLevel
 		quickPlaytest.clearCache()
 	end
-	return quickPlaytest.cache.sprites, quickPlaytest.cache.animated, quickPlaytest.cache.tags, quickPlaytest.cache.textures, quickPlaytest.cache.models, quickPlaytest.cache.fonts, quickPlaytest.cache.sounds, quickPlaytest.cache.midi, quickPlaytest.cache.facesprites
+	return quickPlaytest.cache.sprites, quickPlaytest.cache.animated, quickPlaytest.cache.tags, quickPlaytest.cache.textures, quickPlaytest.cache.models, quickPlaytest.cache.fonts, quickPlaytest.cache.sounds, quickPlaytest.cache.facesprites
 end
 
 return quickPlaytest
