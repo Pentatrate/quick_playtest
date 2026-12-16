@@ -25,11 +25,6 @@ if mods.quick_playtest.config.editorMenu and utilitools then
 			if imgui.Button("Clear all caches") then
 				quickPlaytest.clearCache()
 			end
-			if imgui.Button("Clear deco cache") then
-				quickPlaytest.clearCache("deco")
-				quickPlaytest.clearCache("decoSheet")
-				quickPlaytest.clearCache("decoJson")
-			end
 			if imgui.Button("Clear tag cache") then
 				quickPlaytest.clearCache("tag")
 			end
