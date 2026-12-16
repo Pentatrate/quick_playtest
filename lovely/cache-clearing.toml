@@ -12,9 +12,9 @@ cs.vfx.decoSprites = {}
 cs.vfx.decoTemplates = {}
 '''
 payload = '''
-cs.vfx.decoSprites, cs.vfx.decoTemplates, cs.tags, cs.vfx.textures, cs.vfx.models, cs.customFonts, cs.soundEffects, cs.p.spr = quickPlaytest.loadCache()
+cs.tags, cs.vfx.textures, cs.vfx.models, cs.customFonts, cs.soundEffects, cs.p.spr = quickPlaytest.loadCache()
 '''
-position = "at"
+position = "after"
 target = "obj/GameManager.lua"
 times = 1
 

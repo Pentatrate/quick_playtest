@@ -9,7 +9,7 @@ version = "1.0.0"
 match_indent = true
 pattern = '''if not cs.customFonts[fontName] then'''
 payload = '''
-local QP_filePath = cLevel .. event.fontpath
+local QP_filePath = helpers.getInsensitivePath(cLevel .. event.fontpath)
 local QP_modtime = quickPlaytest.getModtime("font", QP_filePath)
 if not cs.customFonts[fontName] or not quickPlaytest.fileLoaded("font", QP_filePath, QP_modtime) then
 '''
@@ -20,10 +20,10 @@ times = 1
 [[patches]]
 [patches.pattern]
 match_indent = true
-pattern = '''if not pcall(function() cs.customFonts[fontName] = love.graphics.newImageFont(filename, chrmap, chrspacing) end) then'''
+pattern = '''if not pcall(function() cs.customFonts[fontName] = love.graphics.newImageFont(helpers.getInsensitivePath(filename), chrmap, chrspacing) end) then'''
 payload = '''
 if not pcall(function()
-	cs.customFonts[fontName] = love.graphics.newImageFont(filename, chrmap, chrspacing)
+	cs.customFonts[fontName] = love.graphics.newImageFont(helpers.getInsensitivePath(filename), chrmap, chrspacing)
 	quickPlaytest.loadFile("font", QP_filePath, QP_modtime)
 end) then
 '''
@@ -34,10 +34,10 @@ times = 1
 [[patches]]
 [patches.pattern]
 match_indent = true
-pattern = '''if not pcall(function() cs.customFonts[fontName] = love.graphics.newFont(filename, event.ttfFontSize or 12,'mono') cs.customFonts[fontName]:setFilter("nearest", "nearest", 1) end) then'''
+pattern = '''if not pcall(function() cs.customFonts[fontName] = love.graphics.newFont(helpers.getInsensitivePath(filename), event.ttfFontSize or 12,'mono') cs.customFonts[fontName]:setFilter("nearest", "nearest", 1) end) then'''
 payload = '''
 if not pcall(function()
-	cs.customFonts[fontName] = love.graphics.newFont(filename, event.ttfFontSize or 12,'mono')
+	cs.customFonts[fontName] = love.graphics.newFont(helpers.getInsensitivePath(filename), event.ttfFontSize or 12,'mono')
 	cs.customFonts[fontName]:setFilter("nearest", "nearest", 1)
 	quickPlaytest.loadFile("font", QP_filePath, QP_modtime)
 end) then

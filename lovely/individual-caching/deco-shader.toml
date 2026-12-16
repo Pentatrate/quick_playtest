@@ -9,7 +9,7 @@ version = "1.0.0"
 match_indent = true
 pattern = '''if event.file then'''
 payload = '''
-local QP_filePath = cLevel .. tostring(event.file)
+local QP_filePath = helpers.getInsensitivePath(cLevel .. tostring(event.file))
 local QP_modtime = quickPlaytest.getModtime("shader", QP_filePath)
 if event.file and not (not quickPlaytest.cache.shaders[QP_filePath] or not quickPlaytest.fileLoaded("shader", QP_filePath, QP_modtime)) then
 	fullCode = quickPlaytest.cache.shaders[QP_filePath]
