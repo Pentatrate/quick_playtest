@@ -3,11 +3,10 @@
 	"name": "Quick Playtest",
 	"author": "Pentatrate, Kakadu",
 	"description": "Reduces loading time on consecutive playtests in the editor, by reusing unchanged data from the previous playtest.\nAlso reduces time when playing the same level again",
-	"version": "3.0.14",
+	"version": "3.0.15",
 	"config": {},
 	"depends": {
-		"beatblock-plus": ">=2.0.0",
-		"utilitools": ">=1.2.55"
+		"utilitools": ">=1.3.28"
 	},
 	"conflicts": {}
 }
