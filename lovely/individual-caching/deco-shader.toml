@@ -13,8 +13,7 @@ local QP_filePath = helpers.getInsensitivePath(cLevel .. tostring(event.file))
 local QP_modtime = quickPlaytest.getModtime("shader", QP_filePath)
 if event.file and not (not quickPlaytest.cache.shaders[QP_filePath] or not quickPlaytest.fileLoaded("shader", QP_filePath, QP_modtime)) then
 	fullCode = quickPlaytest.cache.shaders[QP_filePath]
-elseif event.file then
-'''
+elseif event.file then'''
 position = "at"
 target = "levelformat/events/Vfx/Deco/decoShader.lua"
 times = 1
@@ -25,8 +24,7 @@ match_indent = true
 pattern = '''fullCode = love.filesystem.read(filename)'''
 payload = '''
 quickPlaytest.loadFile("shader", QP_filePath, QP_modtime)
-quickPlaytest.cache.shaders[QP_filePath] = fullCode
-'''
+quickPlaytest.cache.shaders[QP_filePath] = fullCode'''
 position = "after"
 target = "levelformat/events/Vfx/Deco/decoShader.lua"
 times = 1

@@ -11,8 +11,7 @@ pattern = '''if not cs.tags[event.tag] then'''
 payload = '''
 local QP_filePath = helpers.getInsensitivePath(cLevel .. "tags/" .. event.tag .. ".json")
 local QP_modtime = quickPlaytest.getModtime("tag", QP_filePath)
-if not cs.tags[event.tag] or not quickPlaytest.fileLoaded("tag", QP_filePath, QP_modtime) then
-'''
+if not cs.tags[event.tag] or not quickPlaytest.fileLoaded("tag", QP_filePath, QP_modtime) then'''
 position = "at"
 target = "levelformat/events/Editor/tag.lua"
 times = 1

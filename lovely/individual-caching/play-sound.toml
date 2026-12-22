@@ -9,14 +9,12 @@ version = "1.0.0"
 match_indent = true
 pattern = '''
 if not cs.soundEffects[event.sound] then
-	if not sounds[event.sound] then
-'''
+	if not sounds[event.sound] then'''
 payload = '''
 if not sounds[event.sound] then
 	local QP_filePath = helpers.getInsensitivePath(cLevel .. event.sound)
 	local QP_modtime = quickPlaytest.getModtime("sound", QP_filePath)
-	if not cs.soundEffects[event.sound] or not quickPlaytest.fileLoaded("sound", QP_filePath, QP_modtime) then
-'''
+	if not cs.soundEffects[event.sound] or not quickPlaytest.fileLoaded("sound", QP_filePath, QP_modtime) then'''
 position = "at"
 target = "levelformat/events/Vfx/playSound.lua"
 times = 1
@@ -29,8 +27,7 @@ payload = '''
 if not pcall(function()
 	cs.soundEffects[event.sound] = love.sound.newSoundData(filename)
 	quickPlaytest.loadFile("sound", QP_filePath, QP_modtime)
-end) then
-'''
+end) then'''
 position = "at"
 target = "levelformat/events/Vfx/playSound.lua"
 times = 1

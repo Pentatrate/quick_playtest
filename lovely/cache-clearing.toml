@@ -9,11 +9,8 @@ version = "1.0.0"
 match_indent = true
 pattern = '''
 cs.vfx.decoSprites = {}
-cs.vfx.decoTemplates = {}
-'''
-payload = '''
-cs.tags, cs.vfx.textures, cs.vfx.models, cs.customFonts, cs.soundEffects, cs.p.spr = quickPlaytest.loadCache()
-'''
+cs.vfx.decoTemplates = {}'''
+payload = '''cs.tags, cs.vfx.textures, cs.vfx.models, cs.customFonts, cs.soundEffects, cs.p.spr = quickPlaytest.loadCache()'''
 position = "after"
 target = "obj/GameManager.lua"
 times = 1
@@ -33,8 +30,7 @@ times = 1
 match_indent = true
 pattern = '''
 cs.vfx.textures = {}
-cs.vfx.models = {}
-'''
+cs.vfx.models = {}'''
 payload = ''''''
 position = "at"
 target = "obj/GameManager.lua"
@@ -46,8 +42,7 @@ match_indent = true
 pattern = '''
 cs.soundEffects = {}
 
-cs.customFonts = {}
-'''
+cs.customFonts = {}'''
 payload = ''''''
 position = "at"
 target = "obj/GameManager.lua"

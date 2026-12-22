@@ -48,8 +48,7 @@ if mods.quick_playtest.config.editorMenu and utilitools then
 	end
 
 	imgui.End()
-end
-'''
+end'''
 position = "before"
 target = "states/Editor.lua"
 times = 1

@@ -11,8 +11,7 @@ pattern = '''if not cs.vfx.textures[event.texture] then'''
 payload = '''
 local QP_filePath = helpers.getInsensitivePath(path .. sprField)
 local QP_modtime = quickPlaytest.getModtime("texture3d", QP_filePath)
-if not cs.vfx.textures[event.texture] or not quickPlaytest.fileLoaded("texture3d", QP_filePath, QP_modtime) then
-'''
+if not cs.vfx.textures[event.texture] or not quickPlaytest.fileLoaded("texture3d", QP_filePath, QP_modtime) then'''
 position = "at"
 target = "levelformat/events/Vfx/Deco/deco3d.lua"
 times = 1
@@ -34,8 +33,7 @@ pattern = '''if not cs.vfx.models[event.model] then'''
 payload = '''
 local QP_filePath = helpers.getInsensitivePath(path .. sprField)
 local QP_modtime = quickPlaytest.getModtime("deco3d", QP_filePath)
-if not cs.vfx.models[event.model] or not quickPlaytest.fileLoaded("deco3d", QP_filePath, QP_modtime) then
-'''
+if not cs.vfx.models[event.model] or not quickPlaytest.fileLoaded("deco3d", QP_filePath, QP_modtime) then'''
 position = "at"
 target = "levelformat/events/Vfx/Deco/deco3d.lua"
 times = 1

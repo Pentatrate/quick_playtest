@@ -11,8 +11,7 @@ pattern = '''if not cs.customFonts[fontName] then'''
 payload = '''
 local QP_filePath = helpers.getInsensitivePath(cLevel .. event.fontpath)
 local QP_modtime = quickPlaytest.getModtime("font", QP_filePath)
-if not cs.customFonts[fontName] or not quickPlaytest.fileLoaded("font", QP_filePath, QP_modtime) then
-'''
+if not cs.customFonts[fontName] or not quickPlaytest.fileLoaded("font", QP_filePath, QP_modtime) then'''
 position = "at"
 target = "levelformat/events/Vfx/Deco/loadCustomFont.lua"
 times = 1
@@ -25,8 +24,7 @@ payload = '''
 if not pcall(function()
 	cs.customFonts[fontName] = love.graphics.newImageFont(helpers.getInsensitivePath(filename), chrmap, chrspacing)
 	quickPlaytest.loadFile("font", QP_filePath, QP_modtime)
-end) then
-'''
+end) then'''
 position = "at"
 target = "levelformat/events/Vfx/Deco/loadCustomFont.lua"
 times = 1
@@ -40,8 +38,7 @@ if not pcall(function()
 	cs.customFonts[fontName] = love.graphics.newFont(helpers.getInsensitivePath(filename), event.ttfFontSize or 12,'mono')
 	cs.customFonts[fontName]:setFilter("nearest", "nearest", 1)
 	quickPlaytest.loadFile("font", QP_filePath, QP_modtime)
-end) then
-'''
+end) then'''
 position = "at"
 target = "levelformat/events/Vfx/Deco/loadCustomFont.lua"
 times = 1

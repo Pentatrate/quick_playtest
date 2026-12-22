@@ -48,14 +48,9 @@ match_indent = true
 pattern = '''error('not enough points!')'''
 payload = '''
 local segments = self.segments
-if segments == nil then
-	segments = math.floor(math.abs(self.drawAngle2 - self.drawAngle) + 12)
-end
-if math.floor(cs.vfx.holdSegmentLimit) >= 1 then
-	segments = math.min(math.floor(cs.vfx.holdSegmentLimit),segments)
-end
-modwarn(mods.quick_playtest, "points", points, "segments", segments, "drawAngle", self.drawAngle, "angle", self.angle, type(self.angle), (self.hb - cs.cBeat) > 0, "progress", self.progress)
-'''
+if segments == nil then segments = math.floor(math.abs(self.drawAngle2 - self.drawAngle) + 12) end
+if math.floor(cs.vfx.holdSegmentLimit) >= 1 then segments = math.min(math.floor(cs.vfx.holdSegmentLimit),segments) end
+modwarn(mods.quick_playtest, "points", points, "segments", segments, "drawAngle", self.drawAngle, "angle", self.angle, type(self.angle), (self.hb - cs.cBeat) > 0, "progress", self.progress)'''
 position = "at"
 target = "obj/notes/Hold.lua"
 times = 1
@@ -63,12 +58,11 @@ times = 1
 [[patches]]
 [patches.pattern]
 match_indent = false
-pattern = '''self.progress = 1 - ((self.hb - cs.cBeat) / self.moveTime)'''
+pattern = '''self.progress = 1 - ((self.visualHitBeat - cs.visualBeat) / self.moveTime)'''
 payload = '''
 	if self.moveTime == 0 then -- penta: hold quick playtest crash fix
 		self.progress = 1
-	end
-'''
+	end'''
 position = "after"
 target = "obj/notes/Block.lua"
 times = 1
