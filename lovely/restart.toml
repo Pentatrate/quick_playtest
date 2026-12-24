@@ -1,0 +1,32 @@
+[manifest]
+dump_lua = true
+priority = 0
+version = "1.0.0"
+
+# Inject on playtest ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''function st:playLevel()'''
+payload = '''
+	quickPlaytest.restartBeat = self.startBeat'''
+position = "after"
+target = "states/Editor.lua"
+times = 1
+
+# Playtest restart and lagback fix  ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''
+if maininput:pressed("back") then
+	self:stopLevel()'''
+payload = '''
+if mods.quick_playtest.config.restartInPlaytest and maininput:pressed("restart") then
+	self:stopLevel()
+	self.startBeat = quickPlaytest.restartBeat
+	self:playLevel()
+end'''
+position = "before"
+target = "states/Editor.lua"
+times = 1

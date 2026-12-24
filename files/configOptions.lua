@@ -30,6 +30,13 @@ return {
 		default = 1,
 		off = 1
 	},
+	restartInPlaytest = {
+		type = "bool",
+		name = "Restart In Playtest",
+		tooltips = { long = "Use restart hotkey to restart back to the beginning of the playtest", short = "restart hotkey" },
+		default = true,
+		off = false
+	},
     detectChanges = {
 		type = "bool",
 		name = "Detect Changes",
