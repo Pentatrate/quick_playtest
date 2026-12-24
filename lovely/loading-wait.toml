@@ -35,6 +35,9 @@ else
 		self:checkEvent(v,'onBeat')
 	end
 end
+for i = #cs.eventQueue, 1, -1 do
+	if cs.eventQueue[i].event.type == "c-me_b-me_slotChange" then table.remove(cs.eventQueue, i) end
+end
 self:runQueuedEvents()
 
 '''
