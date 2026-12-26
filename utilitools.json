@@ -1,17 +1,4 @@
 {
-	"dependencies": {
-		"utilitools": {
-			"versions": [
-				[
-					">=",
-					"1.2.55"
-				]
-			],
-			"reason": "Required API. You may need to update this mod."
-		}
-	},
-	"incompatibilities": {
-	},
 	"files": {
 		"quickPlaytest": {
 			"extension": "lua",
